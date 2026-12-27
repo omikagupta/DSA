@@ -15,15 +15,11 @@
  */
 class Solution {
     public int maxDepth(TreeNode root) {
-      return dfs(root);
+        if(root == null){
+            return 0;
+        }
+        int lh= maxDepth(root.left);
+        int rh=maxDepth(root.right);
+        return 1+Math.max(lh,rh);
     }
-    public int dfs(TreeNode node) {
-    if (node == null) return 0;
-
-    int left = dfs(node.left);
-    int right = dfs(node.right);
-
-    return 1 + Math.max(left, right);
-}
-    
 }
