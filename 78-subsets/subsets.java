@@ -1,18 +1,29 @@
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
-List<List<Integer>> ans =new ArrayList<>();
-List<Integer> path=new ArrayList<>(); 
-backtrack(0,nums,ans,path);
-return ans;
+        List<List<Integer>> ans = new ArrayList<>();
+        List<Integer> curr = new ArrayList<>();
+
+        helper(nums, 0, ans, curr);
+        return ans;
     }
-    public  void backtrack(int index,int[] nums,List<List<Integer>> ans,List<Integer> path){
-        if(index == nums.length){
-            ans.add(new ArrayList<>(path));
+
+    public void helper(int[] nums, int i,
+                       List<List<Integer>> ans,
+                       List<Integer> curr) {
+
+        if (i == nums.length) {
+            ans.add(new ArrayList<>(curr));
             return;
         }
-        path.add(nums[index]);
-        backtrack(index+1,nums,ans,path);
-        path.remove(path.size()-1);
-        backtrack(index+1,nums,ans,path); 
+
+      
+        helper(nums, i + 1, ans, curr);
+
+
+        curr.add(nums[i]);
+        helper(nums, i + 1, ans, curr);
+
+        
+        curr.remove(curr.size() - 1);
     }
 }
